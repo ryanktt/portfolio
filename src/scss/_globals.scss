@@ -17,17 +17,17 @@
 }
 
 :root[data-mantine-color-scheme='dark'] {
-	--page: #16181d;
-	--page-alt: #1b1e24;
-	--panel: #22262e;
-	--chip: #2d323c;
-	--line: #363c47;
-	--text: #d5d9e0;
+	--page: #0f131a;
+	--page-alt: #141a24;
+	--panel: #1a212d;
+	--chip: #283242;
+	--line: #2d3747;
+	--text: #dae0ea;
 	--text-strong: #ffffff;
-	--text-muted: #a3abb8;
-	--accent: var(--mantine-color-pink-4);
-	--result: var(--mantine-color-teal-4);
-	--band: linear-gradient(30deg, #0b4a58, #0a5a47);
+	--text-muted: #a2aec0;
+	--accent: #ff4f93;
+	--result: #3ce0b0;
+	--band: linear-gradient(30deg, var(--mantine-color-cyan-9), var(--mantine-color-teal-9));
 }
 
 html {
