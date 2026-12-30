@@ -100,7 +100,7 @@ const groups: { title: string; skills: ISkill[] }[] = [
 		skills: [
 			{ label: 'AI-assisted development' },
 			{ label: 'LangChain', icon: langchain, mono: true },
-			{ label: 'MCP basics', icon: mcp, mono: true },
+			{ label: 'MCP', icon: mcp, mono: true },
 			{ label: 'Python', icon: python },
 			{ label: 'Java', icon: java },
 			{ label: 'Spring Boot', icon: spring },
