@@ -17,7 +17,7 @@ export const experience = {
 	period: 'April 2021 - Present',
 	place: 'Remote, Brazil',
 	intro:
-		"EngagED is a platform that hundreds of organizations use to sell and run their own online courses. I joined when the team was small, helped build the API from scratch, and was the only backend developer for a good while. I've worked on most of it by now, but payments are what I know best.",
+		"EngagED is a SaaS platform that hundreds of organizations use to sell and run their own online courses. I joined when the team was small and helped build the API from scratch, including the core of it: courses, classes and lessons. I was the only backend developer for a good while and have worked on most of it by now, but payments are what I know best.",
 	stories: [
 		{
 			title: 'Paid orders that went missing',
@@ -55,6 +55,7 @@ export const experience = {
 	],
 	alsoTitle: "Other things I've built there",
 	also: [
+		'Course management, from classes, chapters and lessons to copying whole courses in one go',
 		'Checkout with card, Pix and bank slip, protected by CAPTCHA and 3D Secure',
 		'Split payouts and affiliate sales across organizations',
 		'Moving live payments to a new version of the gateway API',
@@ -62,7 +63,6 @@ export const experience = {
 		'Certificates with custom templates, hundreds of thousands issued so far',
 		'Access policies that let each organization decide what its admins can do',
 		'Push notifications for chosen groups of app users',
-		'Course management, including fast copies of whole courses',
 		'Integrations with tax invoicing and marketing tools',
 		'Parts of the admin panel in Vue',
 	],
