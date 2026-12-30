@@ -69,11 +69,13 @@ export const experience = {
 };
 
 export const about = {
-	lead: "I'm a software engineer from Piraquara, in the south of Brazil, and I've been working remotely for five years.",
+	lead: "I'm a software engineer from Piraquara, Brazil. I believe that by working together we can bring our ideas to life.",
 	paragraphs: [
-		"My first language was Python, which I learned on YouTube, and I haven't stopped learning since. At EngagED I started out picking up everything I could from more experienced colleagues, and later became the only backend developer. Getting through the hard problems showed me I could do a lot more than I thought.",
-		"I'm still just as curious. When a language or tool catches my eye, I build something with it. That's how I got into NestJS, Next.js and Java. I also care about writing code that's easy for other people to read, and I'm always happy to get honest feedback on mine.",
+		"One thing I can say confidently about myself is that I'm resilient and good at overcoming challenges. And this is not just me saying it, it's my past experiences. Getting through so many complex problems since I became a programmer made me realize I'm capable of way more than I previously thought, and it helped me become the person and professional I am today.",
+		"I'm passionate about learning and creating new things, and about writing clean, readable code that's easy to maintain and still fast. My first language was Python, which I learned on YouTube, and I haven't stopped learning since. Sharing knowledge means a lot to me, and I appreciate feedback and constructive criticism from fellow programmers.",
 	],
-	hobbies:
-		"I love being out in nature. It's where I feel most free and calm, so on weekends I'm usually hiking or riding my bike with my camera along. I'm only an amateur photographer, but these are some of my favorite shots. The rest of the time it's music, series, anime and games.",
+	hobbies: [
+		"When I'm not coding, I enjoy music, watching series and anime, and gaming. On weekends, my main hobbies are hiking and biking, while taking pictures of everything along the way. I really enjoy being out in nature. To me, it feels freeing and calming.",
+		"I'm just an amateur, but I'm a big fan of photography. There's something about capturing a good time in high definition that feels good. Perhaps it's because I like the nostalgia of looking at the pictures later. Here are some I've taken:",
+	],
 };

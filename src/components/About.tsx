@@ -42,7 +42,9 @@ export default function About() {
 					</Reveal>
 				</div>
 				<Reveal className="hobbies">
-					<Text>{about.hobbies}</Text>
+					{about.hobbies.map((text) => (
+						<Text key={text}>{text}</Text>
+					))}
 				</Reveal>
 				<PhotoProvider speed={() => 300} maskOpacity={0.95}>
 					<div className="gallery">
