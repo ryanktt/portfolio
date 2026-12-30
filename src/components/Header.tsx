@@ -1,104 +1,58 @@
-import { Box, Container, Flex, rem, Title } from '@mantine/core';
+import { Box, Container } from '@mantine/core';
+import { IconMenu2, IconX } from '@tabler/icons-react';
 import { useEffect, useState } from 'react';
 import ModeSwitcher from './UI/ModeSwitcher';
 
-const linkProps = [
-	{ path: '#home', label: 'Home' },
-	{ path: '#projects', label: 'Projects' },
-	{ path: '#skills', label: 'Skills' },
+const navLinks = [
 	{ path: '#experience', label: 'Experience' },
+	{ path: '#skills', label: 'Skills' },
 	{ path: '#about', label: 'About' },
 	{ path: '#contact', label: 'Contact' },
 ];
-const headerLinks = linkProps.map(({ label, path }) => (
-	<a key={label} href={path}>
-		{label}
-	</a>
-));
-
-function Hamburger({ onClick }: { onClick: () => void }) {
-	return (
-		<Flex gap={'xl'} hiddenFrom="sm" align={'center'}>
-			<ModeSwitcher />
-			<Flex onClick={onClick} align={'center'} className="header-burger">
-				<i className="fa fa-bars" aria-hidden="true"></i>
-			</Flex>
-		</Flex>
-	);
-}
-
-function ToolbarLinks() {
-	return (
-		<Flex gap={'md'} visibleFrom="sm" align={'center'}>
-			{headerLinks}
-			<ModeSwitcher />
-		</Flex>
-	);
-}
-
-function AccordionLinks({ active }: { active: boolean }) {
-	return (
-		<Flex
-			className={`header-accordion ${active ? 'active' : ''}`}
-			gap={'lg'}
-			direction={'column'}
-			p={'lg'}
-			align={'center'}
-			hiddenFrom="sm"
-		>
-			{headerLinks}
-		</Flex>
-	);
-}
 
 export default function Header() {
-	const [accordionActive, setAccordionActive] = useState(false);
+	const [menuOpen, setMenuOpen] = useState(false);
+	const [hidden, setHidden] = useState(false);
 
-	const toggleAccordion = () => {
-		setAccordionActive(!accordionActive);
-	};
-
-	/* When the user scrolls down, hide the header. When the user scrolls up, show the header */
+	// Hides the header when scrolling down and brings it back when scrolling up
 	useEffect(() => {
-		let prevScrollPos = window.scrollY;
-
-		const header = document.querySelector('.header') as HTMLElement;
-		const accordion = document.querySelector('.header-accordion') as HTMLElement;
-
-		if (!header) return;
-		console.log(rem(-57))
-		const handleScroll = () => {
-			const currentScrollPos = window.scrollY;
-
-			if (prevScrollPos >= currentScrollPos) {
-				header.style.top = '0';
-			} else {
-				header.style.top = rem(-57);
-				accordion?.classList.remove('active');
-			}
-
-			prevScrollPos = currentScrollPos;
+		let last = window.scrollY;
+		const onScroll = () => {
+			const current = window.scrollY;
+			setHidden(current > last && current > 80);
+			if (current > last) setMenuOpen(false);
+			last = current;
 		};
-
-		window.addEventListener('scroll', handleScroll);
-
-		return () => {
-			window.removeEventListener('scroll', handleScroll);
-		};
+		window.addEventListener('scroll', onScroll, { passive: true });
+		return () => window.removeEventListener('scroll', onScroll);
 	}, []);
 
 	return (
-		<Box className="header">
-			<Container className="container">
-					<Flex gap={'md'} w={'100%'} h={'100%'} align={'center'} justify={'space-between'}>
-						<Title style={{ zIndex: 20 }} size={'lg'} className="title">
-							RyanKTT
-						</Title>
-						<ToolbarLinks />
-
-						<Hamburger onClick={toggleAccordion} />
-					</Flex>
-					<AccordionLinks active={accordionActive} />
+		<Box component="header" className={`header ${hidden ? 'hidden' : ''}`}>
+			<Container className="header-container">
+				<a href="#home" className="brand">
+					<img src="./logo.svg" alt="" width={30} height={30} />
+					Ryan Kayro
+				</a>
+				<nav className={menuOpen ? 'open' : ''} onClick={() => setMenuOpen(false)}>
+					{navLinks.map(({ label, path }) => (
+						<a key={label} href={path}>
+							{label}
+						</a>
+					))}
+				</nav>
+				<div className="header-buttons">
+					<ModeSwitcher />
+					<button
+						type="button"
+						className="burger"
+						aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+						aria-expanded={menuOpen}
+						onClick={() => setMenuOpen(!menuOpen)}
+					>
+						{menuOpen ? <IconX size={26} /> : <IconMenu2 size={26} />}
+					</button>
+				</div>
 			</Container>
 		</Box>
 	);

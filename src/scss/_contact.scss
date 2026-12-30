@@ -1,23 +1,19 @@
-.contact {
-	background: $gray2;
+@use 'variables' as *;
 
+.contact {
+	input,
+	textarea {
+		background: var(--page-alt);
+		border-color: var(--line);
+		color: var(--text-strong);
+	}
+	form {
+		display: flex;
+		flex-direction: column;
+		gap: rem(18px);
+	}
 	label {
 		font-weight: 600;
+		margin-bottom: rem(4px);
 	}
-
-	.container {
-		opacity: 0;
-	}
-
-	.button {
-		background: linear-gradient(30deg, $primaryColor5, $secondPrimaryColor5);
-		border-width: 0px;
-		&:hover {
-			background: linear-gradient(30deg, $primaryColor6, $secondPrimaryColor6);
-		}
-	}
-}
-.contact.animate .container {
-	animation: toTop 0.8s 1;
-	animation-fill-mode: forwards;
 }

@@ -1,49 +1,97 @@
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+@use 'variables' as *;
+
+:root {
+	--page: var(--mantine-color-white);
+	--page-alt: var(--mantine-color-gray-1);
+	--panel: var(--mantine-color-white);
+	--chip: var(--mantine-color-gray-1);
+	--line: var(--mantine-color-gray-3);
+	--text: var(--mantine-color-dark-6);
+	--text-strong: var(--mantine-color-dark-9);
+	--text-muted: var(--mantine-color-gray-7);
+	--accent: var(--mantine-color-pink-6);
+	--result: var(--mantine-color-teal-9);
+	--button: linear-gradient(30deg, var(--mantine-color-blue-7), var(--mantine-color-cyan-8));
+	--button-hover: linear-gradient(30deg, var(--mantine-color-blue-8), var(--mantine-color-cyan-9));
+	--band: linear-gradient(30deg, var(--mantine-color-cyan-7), var(--mantine-color-teal-7));
+}
+
+:root[data-mantine-color-scheme='dark'] {
+	--page: #16181d;
+	--page-alt: #1b1e24;
+	--panel: #22262e;
+	--chip: #2d323c;
+	--line: #363c47;
+	--text: #d5d9e0;
+	--text-strong: #ffffff;
+	--text-muted: #a3abb8;
+	--accent: var(--mantine-color-pink-4);
+	--result: var(--mantine-color-teal-4);
+	--band: linear-gradient(30deg, #0b4a58, #0a5a47);
+}
 
 html {
 	scroll-behavior: smooth;
 }
 
-a {
-	text-decoration: inherit;
+body {
+	background: var(--page);
+	color: var(--text);
 	font-weight: 500;
+	overflow-x: hidden;
 }
 
-img {
-	border-radius: $radiusMd;
+h1,
+h2,
+h3,
+h4 {
+	color: var(--text-strong);
+}
+
+a {
+	color: inherit;
+	text-decoration: none;
+	font-weight: 600;
+}
+
+ul {
+	list-style: none;
+	margin: 0;
+	padding: 0;
 }
 
 button {
+	font: inherit;
+	color: inherit;
+	background: none;
 	border: none;
-	&:hover &:focus {
-		border: none;
-	}
+	cursor: pointer;
 }
 
-.icon-link {
-	i {
-		color: $black;
-	}
-	&:hover {
-		i {
-			color: $secondaryColor7;
-		}
-	}
+:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 3px;
 }
 
 .section {
-	width: 100vw;
-	overflow: hidden;
-	padding: rem(150px) 0;
+	padding: rem(100px) 0;
+	scroll-margin-top: rem(20px);
 }
 
-@media only screen and (max-width: $mantine-breakpoint-xl) {
-	html {
-		font-size: 15px;
+@media (max-width: $phone) {
+	.section {
+		padding: rem(72px) 0;
 	}
 }
-@media only screen and (max-width: $mantine-breakpoint-sm) {
+
+@media (prefers-reduced-motion: reduce) {
 	html {
-		font-size: 14px;
+		scroll-behavior: auto;
+	}
+	*,
+	*::before,
+	*::after {
+		animation: none !important;
+		transition: none !important;
 	}
 }

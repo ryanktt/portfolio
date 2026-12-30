@@ -1,44 +1,18 @@
-/* eslint-disable react-hooks/exhaustive-deps */
-import { disable as disableDarkMode, enable as enableDarkMode } from 'darkreader';
-import { useContext, useEffect } from 'react';
-import { Context } from '../../Context';
+import { useComputedColorScheme, useMantineColorScheme } from '@mantine/core';
+import { IconMoon, IconSun } from '@tabler/icons-react';
 
 export default function ModeSwitcher() {
-	const { darkMode, setDarkMode } = useContext(Context);
-
-	useEffect(() => {
-		if (darkMode) {
-			enableDarkMode(
-				{
-					brightness: 100,
-					contrast: 100,
-				},
-				{
-					css: '',
-					disableStyleSheetsProxy: false,
-					invert: ['.resume-link'],
-					ignoreInlineStyle: [],
-					ignoreImageAnalysis: ['.resume'],
-				},
-			);
-		} else {
-			disableDarkMode();
-		}
-	}, [darkMode]);
-
-	useEffect(() => {
-		if (window.matchMedia) {
-			setDarkMode(window.matchMedia('(prefers-color-scheme: dark)').matches);
-		}
-	}, []);
+	const { setColorScheme } = useMantineColorScheme();
+	const dark = useComputedColorScheme('light') === 'dark';
 
 	return (
-		<div className="mode-switcher" onClick={() => setDarkMode(!darkMode)}>
-			{darkMode ? (
-				<i className="fa fa-sun-o" aria-hidden="true"></i>
-			) : (
-				<i className="fa fa-moon-o" aria-hidden="true"></i>
-			)}
-		</div>
+		<button
+			type="button"
+			className="mode-switcher"
+			aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
+			onClick={() => setColorScheme(dark ? 'light' : 'dark')}
+		>
+			{dark ? <IconSun size={20} /> : <IconMoon size={20} />}
+		</button>
 	);
 }

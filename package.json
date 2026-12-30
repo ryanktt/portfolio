@@ -12,13 +12,8 @@
 	},
 	"dependencies": {
 		"@mantine/core": "^7.17.3",
-		"@mantine/form": "^7.17.3",
 		"@mantine/hooks": "^7.17.3",
-		"@mantine/modals": "^7.17.3",
-		"axios": "^1.8.4",
-		"darkreader": "^4.9.105",
-		"embla-carousel-react": "^7.1.0",
-		"nanoid": "^5.1.5",
+		"@tabler/icons-react": "^3.64.0",
 		"react": "^19.0.0",
 		"react-dom": "^19.0.0",
 		"react-photo-view": "^1.2.7"

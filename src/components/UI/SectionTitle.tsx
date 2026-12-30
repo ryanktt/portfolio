@@ -1,4 +1,4 @@
-import { Center, Text, Title } from '@mantine/core';
+import { Text, Title } from '@mantine/core';
 
 export default function SectionTitle({
 	title,
@@ -10,13 +10,15 @@ export default function SectionTitle({
 	color?: string;
 }) {
 	return (
-		<Center style={{ flexDirection: 'column' }} mb={50}>
-			<Title size={28} c={color}>
+		<div className="section-title">
+			<Title order={2} size={30} c={color}>
 				{title}
 			</Title>
-			<Text size="lg" c={color}>
-				{description}
-			</Text>
-		</Center>
+			{description ? (
+				<Text size="lg" c={color} className={color ? undefined : 'muted'}>
+					{description}
+				</Text>
+			) : null}
+		</div>
 	);
 }

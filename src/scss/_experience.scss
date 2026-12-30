@@ -1,25 +1,72 @@
+@use 'variables' as *;
+
 .experience {
-	background: linear-gradient(30deg, $cyan6, $teal6);
+	background: var(--band);
 }
 
-.xp-item {
-	border-radius: $radiusMd;
-	background: linear-gradient(30deg, $teal0, $white);
-	padding: $spacingLg;
-	box-shadow: $shadowMd;
-
-	li {
-		color: $dark6;
+.job-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: rem(20px);
+	.logo {
+		flex-shrink: 0;
+		display: flex;
+		padding: rem(8px) rem(12px);
+		border-radius: rem(10px);
+		// The logo is dark grey, so it keeps a light background in both modes
+		background: #fff;
 	}
-	opacity: 0;
 }
 
-.experience .xp-item.animate:nth-of-type(even) {
-	animation: toLeft 0.7s 1;
-	animation-fill-mode: forwards;
+.story {
+	display: flex;
+	flex-direction: column;
+	gap: rem(12px);
+	.result {
+		color: var(--result);
+	}
 }
 
-.experience .xp-item.animate:nth-of-type(even) {
-	animation: toRight 0.7s 1;
-	animation-fill-mode: forwards;
+.tags {
+	display: flex;
+	flex-wrap: wrap;
+	gap: rem(8px);
+	margin-top: auto;
+	padding-top: rem(6px);
+	li {
+		font-size: rem(13px);
+		font-weight: 600;
+		padding: rem(4px) rem(10px);
+		border-radius: rem(6px);
+		background: var(--chip);
+	}
+}
+
+.also {
+	margin-top: var(--mantine-spacing-lg);
+	ul {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: rem(14px) rem(32px);
+	}
+	li {
+		display: flex;
+		gap: rem(10px);
+	}
+	svg {
+		flex-shrink: 0;
+		margin-top: rem(3px);
+		color: var(--result);
+	}
+}
+
+@media (max-width: $phone) {
+	.also ul {
+		grid-template-columns: 1fr;
+	}
+	.job-head {
+		align-items: flex-start;
+		flex-direction: column-reverse;
+	}
 }

@@ -1,64 +1,71 @@
+@use 'variables' as *;
+
+@keyframes rise {
+	from {
+		opacity: 0;
+		transform: translateY(24px);
+	}
+}
+
 .landing {
-	background-color: $white;
-	min-height: rem(600px);
-	width: 100vw;
-	height: 100vh;
+	min-height: 100vh;
+	min-height: 100svh;
+	display: flex;
+	align-items: center;
+	padding: rem(100px) 0 rem(60px);
 }
 
 .landing-container {
-	height: 100%;
 	display: flex;
+	flex-direction: column;
 	align-items: center;
-	justify-content: center;
-	gap: $spacingMd;
-	.title {
-		font-size: rem(30px);
+	text-align: center;
+	> * {
+		animation: rise 0.7s ease backwards;
 	}
-	.title.name {
-		font-size: rem(35px);
-		color: $secondaryColor6;
+	.one {
+		font-size: clamp(2.1rem, 6vw, 3.4rem);
+		line-height: 1.15;
 	}
-	.title.one {
-		animation: toRight 0.8s 1;
+	.name {
+		color: var(--accent);
+		white-space: nowrap;
 	}
-	.title.two {
-		animation: toLeft 0.8s 1;
+	.two {
+		font-size: clamp(1.25rem, 3vw, 1.7rem);
+		font-weight: 600;
+		margin-top: rem(10px);
+		animation-delay: 0.1s;
 	}
-	.description {
-		font-size: rem(20px);
+	.intro {
+		max-width: rem(640px);
+		margin-top: rem(22px);
+		font-size: rem(18px);
+		line-height: 1.65;
+		animation-delay: 0.2s;
 	}
-	.icon-link,
-	.resume {
-		animation: fadeIn 1s 1;
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: center;
+		gap: rem(14px) rem(26px);
+		margin-top: rem(34px);
+		animation-delay: 0.3s;
 	}
-	.button {
-		animation: toTop 0.8s 1;
-		background: linear-gradient(30deg, $primaryColor5, $secondPrimaryColor5);
-		border-width: 0px;
+	.link {
+		display: inline-flex;
+		align-items: center;
+		gap: rem(7px);
+		padding: rem(6px) 0;
 		&:hover {
-			background: linear-gradient(30deg, $primaryColor6, $secondPrimaryColor6);
+			color: var(--accent);
 		}
 	}
-	.resume {
-		border-radius: $radiusSm;
-		overflow: hidden;
-		.resume-link {
-			padding: 0 $spacingXs;
-			align-items: center;
-			display: flex;
-			background: $black;
-			color: $white;
-			height: rem(33px);
-			width: 100%;
-			font-size: rem(12px);
-			font-weight: 800;
-		}
-		color: $white;
-		&:hover {
-			.resume-link {
-				background: transparent;
-			}
-			background: $secondaryColor7 !important;
-		}
+}
+
+@media (max-width: $phone) {
+	.landing-container .button {
+		width: 100%;
 	}
 }

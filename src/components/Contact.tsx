@@ -1,103 +1,86 @@
-import { Box, Button, Container, Flex, Group, Textarea, TextInput } from '@mantine/core';
-import axios from 'axios';
+import { Box, Button, Container, Textarea, TextInput } from '@mantine/core';
 import { ChangeEvent, FormEvent, useState } from 'react';
-import { HandleAnimationInView } from '../hooks/handle-animation-in-view';
 import Alert, { IAlert } from './UI/Alert';
+import Reveal from './UI/Reveal';
 import SectionTitle from './UI/SectionTitle';
 
-const contactProps = {
-	firstName: '',
-	lastName: '',
-	email: '',
-	message: '',
-};
+const emptyForm = { name: '', email: '', message: '' };
 
 export default function Contact() {
-	HandleAnimationInView('.contact');
-	const [contact, setContact] = useState(contactProps);
+	const [form, setForm] = useState(emptyForm);
+	const [sending, setSending] = useState(false);
 	const [alert, setAlert] = useState<IAlert | null>(null);
 
 	const onChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-		setContact({
-			...contact,
-			[e.target.name]: e.target.value,
-		});
+		setForm({ ...form, [e.target.name]: e.target.value });
 	};
 
-	const onSubmit = async (e:FormEvent<HTMLFormElement>) => {
+	const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
 		e.preventDefault();
-
-		const id = 'alert';
-		const timeout = 3000;
+		setSending(true);
+		setAlert(null);
 		try {
-			setAlert({ id, type: 'LOADING', title: 'Loading', message: 'Processing your request' });
-			const res = await axios.post('https://formspree.io/f/xvoveebe', contact, {
-				headers: {
-					'Content-Type': 'application/json',
-				},
+			const res = await fetch('https://formspree.io/f/xvoveebe', {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+				body: JSON.stringify(form),
 			});
-			if (res.status === 200) {
-				setAlert({
-					id,
-					message: 'Your message was succesfully sent',
-					title: 'Success',
-					type: 'SUCCESS',
-					timeout,
-				});
-			} else {
-				setAlert({ id, type: 'ERROR', title: 'Failure', message: 'Fail to send message', timeout });
-			}
+			if (!res.ok) throw new Error(`Form service answered ${res.status}`);
+			setForm(emptyForm);
+			setAlert({ type: 'SUCCESS', title: 'Message sent', message: "Thanks for writing. I'll get back to you soon." });
 		} catch {
-			setAlert({ id, type: 'ERROR', title: 'Failure', message: 'Fail to send message', timeout });
+			// The form keeps its text, so nothing has to be typed again
+			setAlert({
+				type: 'ERROR',
+				title: 'Message not sent',
+				message: 'Something went wrong. Please try again, or write to me on LinkedIn.',
+			});
+		} finally {
+			setSending(false);
 		}
-		setContact(contactProps);
-        setTimeout(() => {
-			setAlert(null)
-		}, timeout + 300);
 	};
 
 	return (
-		<Box id="contact" className="contact section">
-            {alert ? <Alert alert={alert}/> : null}
-			<Container size={'sm'} className="container">
-				<SectionTitle title="Contact Me" description="Feel free to hit me up anytime"/>
-				<form onSubmit={onSubmit}>
-					<Flex direction={'column'} gap={'md'}>
-						<Group grow wrap='wrap' preventGrowOverflow>
-							<TextInput
-								size="md"
-                                value={contact.firstName}
-								required
-								label="First Name"
-								name="firstName"
-								onChange={onChange}
-							/>
-							<TextInput size="md" value={contact.lastName} label="Last Name" name="lastName" onChange={onChange} />
-						</Group>
+		<Box id="contact" component="section" className="contact section">
+			<Container size="sm">
+				<SectionTitle title="Get in touch" description="Got a question or an idea, or just want to say hi? Write to me" />
+				<Reveal className="panel">
+					<form onSubmit={onSubmit}>
 						<TextInput
 							size="md"
 							required
-                            value={contact.email}
+							label="Name"
+							name="name"
+							autoComplete="name"
+							value={form.name}
+							onChange={onChange}
+						/>
+						<TextInput
+							size="md"
+							required
 							label="Email"
 							type="email"
 							name="email"
+							autoComplete="email"
+							value={form.email}
 							onChange={onChange}
 						/>
 						<Textarea
 							size="md"
-                            value={contact.message}
 							required
 							label="Message"
 							name="message"
-							onChange={onChange}
 							autosize
 							minRows={4}
+							value={form.message}
+							onChange={onChange}
 						/>
-						<Button type='submit' className="button" size="md" radius={'md'}>
-							Submit
+						<Button type="submit" className="button" size="md" radius="md" loading={sending}>
+							Send message
 						</Button>
-					</Flex>
-				</form>
+						{alert ? <Alert alert={alert} onClose={() => setAlert(null)} /> : null}
+					</form>
+				</Reveal>
 			</Container>
 		</Box>
 	);

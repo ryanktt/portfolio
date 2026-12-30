@@ -1,37 +1,20 @@
-import { Box, Container, Flex } from '@mantine/core';
-import { HandleAnimationInView } from '../hooks/handle-animation-in-view';
+import { Box, Container } from '@mantine/core';
+import { IconBrandGithubFilled, IconBrandLinkedinFilled } from '@tabler/icons-react';
+import { links } from '../content';
 
 export default function Footer() {
-	HandleAnimationInView('.icons');
-
 	return (
-		<Box id="footer" w={'100vw'} className="footer">
-			<Container className="container">
-				<Flex justify={'space-between'}>
-					<p>© 2021 https://ryanktt.github.io/portfolio</p>
-					<Flex gap={'xs'} align={'center'}>
-						<div>
-							<a
-								className="icon-link"
-								href="https://github.com/ryanktt"
-								target="_blank"
-								rel="noopener noreferrer"
-							>
-								<i className="fab fa-github-square"></i>
-							</a>
-						</div>
-						<div>
-							<a
-								className="icon-link"
-								href="https://www.linkedin.com/in/ryan-kayro-6338ab209/"
-								target="_blank"
-								rel="noopener noreferrer"
-							>
-								<i className="fab fa-linkedin"></i>
-							</a>
-						</div>
-					</Flex>
-				</Flex>
+		<Box component="footer" className="footer">
+			<Container className="footer-container">
+				<p>© {new Date().getFullYear()} Ryan Kayro</p>
+				<div>
+					<a href={links.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+						<IconBrandGithubFilled size={24} />
+					</a>
+					<a href={links.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+						<IconBrandLinkedinFilled size={24} />
+					</a>
+				</div>
 			</Container>
 		</Box>
 	);

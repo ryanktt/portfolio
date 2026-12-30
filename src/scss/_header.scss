@@ -1,52 +1,69 @@
+@use 'variables' as *;
+
 .header {
 	position: fixed;
-	width: 100vw;
+	inset: 0 0 auto;
 	z-index: 100;
-	top: 0;
-	transition: ease-in-out 0.4s;
-	background: $white;
-
-	.container {
-		height: rem(57px);
+	background: var(--page);
+	border-bottom: 1px solid var(--line);
+	transition: transform 0.35s ease;
+	&.hidden:not(:focus-within) {
+		transform: translateY(-100%);
 	}
-	p {
-		color: $black;
-		margin: 0;
-		z-index: 20;
+	a:hover {
+		color: var(--accent);
 	}
-	a {
-		font-weight: 600;
-		color: $black;
-		z-index: 20;
+}
 
-		&:hover {
-			color: $secondaryColor6;
+.header-container {
+	display: flex;
+	align-items: center;
+	height: rem(60px);
+	gap: rem(28px);
+	.brand {
+		display: flex;
+		align-items: center;
+		gap: rem(10px);
+		font-weight: 800;
+		font-size: rem(18px);
+		color: var(--text-strong);
+		margin-right: auto;
+	}
+	nav {
+		display: flex;
+		gap: rem(28px);
+	}
+}
+
+.header-buttons {
+	display: flex;
+	align-items: center;
+	gap: rem(10px);
+}
+
+.burger {
+	display: none;
+	padding: rem(6px);
+}
+
+@media (max-width: $phone) {
+	.burger {
+		display: flex;
+	}
+	.header-container nav {
+		display: none;
+		position: absolute;
+		inset: 100% 0 auto;
+		flex-direction: column;
+		gap: 0;
+		padding: rem(8px) 0;
+		background: var(--page);
+		border-bottom: 1px solid var(--line);
+		&.open {
+			display: flex;
+		}
+		a {
+			padding: rem(14px) var(--mantine-spacing-md);
 		}
 	}
-}
-
-.header-burger {
-	padding: 0 rem(5px);
-	z-index: 20;
-	cursor: pointer;
-	i {
-		font-size: rem(25px);
-		color: $black;
-		&:hover {
-			color: $secondaryColor6;
-		}
-	}
-}
-
-.header-accordion {
-	position: absolute;
-	background-color: $white;
-	width: 100%;
-	transition: ease-in-out 0.3s;
-	transform: translateY(-600px);
-	left: 0;
-}
-
-.header-accordion.active {
-	transform: translateY(0);
 }

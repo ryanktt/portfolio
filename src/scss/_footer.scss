@@ -1,26 +1,23 @@
+@use 'variables' as *;
+
 .footer {
-	background-color: $dark8;
-	.container {
-		padding: $spacingXs $spacingLg;
+	background: #14161a;
+	color: #e9ecef;
+	a:hover {
+		color: var(--mantine-color-pink-4);
+	}
+}
+
+.footer-container {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	min-height: rem(72px);
+	div {
 		display: flex;
-		justify-content: center;
-		flex-direction: column;
+		gap: rem(18px);
 	}
-
-	p {
-		color: $gray1;
-		font-weight: 500;
-	}
-
-	.icon-link {
-		i {
-			font-size: 22px;
-			color: $gray1;
-		}
-		&:hover {
-			i {
-				color: $secondaryColor7;
-			}
-		}
+	a {
+		display: flex;
 	}
 }

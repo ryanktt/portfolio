@@ -1,52 +1,63 @@
+@use 'variables' as *;
+
 .about {
-	opacity: 0;
+	background: var(--page-alt);
 }
 
-.about.animate {
-	opacity: 1;
-	.image {
-		animation: toRight 0.7s 1;
-		animation-fill-mode: forwards;
+.about-grid {
+	display: grid;
+	grid-template-columns: 2fr 3fr;
+	gap: rem(44px);
+	align-items: center;
+}
+
+.portrait img {
+	display: block;
+	width: 100%;
+	max-height: rem(480px);
+	object-fit: cover;
+	border-radius: rem(14px);
+}
+
+.about-text {
+	display: flex;
+	flex-direction: column;
+	gap: rem(18px);
+	line-height: 1.65;
+}
+
+.hobbies {
+	margin: rem(48px) 0 rem(20px);
+}
+
+.gallery {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: rem(12px);
+	button {
+		padding: 0;
+		border-radius: rem(10px);
+		overflow: hidden;
 	}
-	.title {
-		animation: toBottom 0.7s 1;
-		animation-fill-mode: forwards;
+	img {
+		display: block;
+		width: 100%;
+		height: auto;
+		aspect-ratio: 1;
+		object-fit: cover;
+		transition: transform 0.4s ease;
 	}
-	.text {
-		animation: toLeft 0.7s 1;
-		animation-fill-mode: forwards;
-	}
-	.text2 {
-		animation: toRight 0.7s 1;
-		animation-fill-mode: forwards;
-	}
-	.carousel {
-		animation: toTop 0.8s 1;
-		animation-fill-mode: forwards;
+	button:hover img {
+		transform: scale(1.05);
 	}
 }
 
-@media only screen and (max-width: $mantine-breakpoint-sm) {
-	.about.animate {
-		.image {
-			animation: toBottom 0.8s 1;
-			animation-fill-mode: forwards;
-		}
-		.title {
-			animation: toRight 0.7s 1;
-			animation-fill-mode: forwards;
-		}
-		.text {
-			animation: toLeft 0.7s 1;
-			animation-fill-mode: forwards;
-		}
-		.text2 {
-			animation: toRight 1s 1;
-			animation-fill-mode: forwards;
-		}
-		.carousel {
-			animation: toTop 1s 1;
-			animation-fill-mode: forwards;
-		}
+@media (max-width: $phone) {
+	.about-grid {
+		grid-template-columns: 1fr;
+		gap: rem(28px);
+	}
+	.gallery {
+		grid-template-columns: 1fr 1fr;
 	}
 }
