@@ -17,7 +17,7 @@ export const experience = {
 	period: 'April 2021 - Present',
 	place: 'Remote, Brazil',
 	intro:
-		"EngagED is a SaaS platform that hundreds of organizations use to sell and run their own online courses. I joined when the team was small and helped build the API from scratch, including the core of it: courses, classes and lessons. I was the only backend developer for a good while and have worked on most of it by now, but payments are what I know best.",
+		"EngagED is a SaaS platform that hundreds of organizations use to sell and run their own online courses. I joined when the team was small and helped build the API from scratch, including the core of it: course, class and lesson management. I was the sole backend developer for a good while and have worked on most of it by now, but payment flows are where I've spent the most time.",
 	stories: [
 		{
 			title: 'Paid orders that went missing',
@@ -71,11 +71,11 @@ export const experience = {
 export const about = {
 	lead: "I'm a software engineer from Piraquara, Brazil. I believe that by working together we can bring our ideas to life.",
 	paragraphs: [
-		"One thing I can say confidently about myself is that I'm resilient and good at overcoming challenges. And this is not just me saying it, it's my past experiences. Getting through so many complex problems since I became a programmer made me realize I'm capable of way more than I previously thought, and it helped me become the person and professional I am today.",
-		"I'm passionate about learning and creating new things, and about writing clean, readable code that's easy to maintain and still fast. My first language was Python, which I learned on YouTube, and I haven't stopped learning since. Sharing knowledge means a lot to me, and I appreciate feedback and constructive criticism from fellow programmers.",
+		"One thing I can say confidently about myself is that I'm resilient. And this is not just me saying it, it's my past experiences. Getting through so many complex problems made me realize I'm capable of way more than I previously thought, and it helped me become the person and professional I am today.",
+		"I'm passionate about learning, creating new things and writing clean, readable code. I also appreciate feedback and constructive criticism from fellow programmers.",
 	],
 	hobbies: [
-		"When I'm not coding, I enjoy music, watching series and anime, and gaming. On weekends, my main hobbies are hiking and biking, while taking pictures of everything along the way. I really enjoy being out in nature. To me, it feels freeing and calming.",
-		"I'm just an amateur, but I'm a big fan of photography. There's something about capturing a good time in high definition that feels good. Perhaps it's because I like the nostalgia of looking at the pictures later. Here are some I've taken:",
+		"When I'm not coding, I enjoy music, series, anime and gaming. On weekends I go hiking and biking, taking pictures of everything along the way. I really enjoy being out in nature. To me, it feels freeing and calming.",
+		"I'm just an amateur, but I'm a big fan of photography. There's something about capturing a good time that feels good, perhaps because I like the nostalgia of looking at the pictures later. Here are some I've taken:",
 	],
 };
