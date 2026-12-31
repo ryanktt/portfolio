@@ -17,7 +17,7 @@ export default function Landing() {
 					<Button component="a" href="#experience" className="button" size="md" radius="md">
 						See my work
 					</Button>
-					<a className="link" href="./resume.pdf" target="_blank" rel="noopener noreferrer">
+					<a className="link" href="./ryan-kayro-resume.pdf" target="_blank" rel="noopener noreferrer">
 						<IconFileText size={22} aria-hidden /> Resume
 					</a>
 					<a className="link" href={links.github} target="_blank" rel="noopener noreferrer">
